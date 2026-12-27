@@ -1,0 +1,8 @@
+[package]
+name = "psp-sehir"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+psp = "0.3"
+libm = "0.2"
