@@ -5,7 +5,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: rustup default nightly && rustup component add rust-src
+      - run: rustup toolchain install nightly-2026-08-26 --component rust-src
+      - run: rustup default nightly-2026-08-26
       - run: cargo install cargo-psp
       - run: cargo psp --release
       - uses: actions/upload-artifact@v4
