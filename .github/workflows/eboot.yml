@@ -1,0 +1,14 @@
+name: EBOOT
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup default nightly && rustup component add rust-src
+      - run: cargo install cargo-psp
+      - run: cargo psp --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EBOOT
+          path: target/mipsel-sony-psp/release/EBOOT.PBP
